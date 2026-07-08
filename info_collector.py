@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import base64
 import requests
@@ -414,7 +415,18 @@ class InfoCollectorRunnable(Runnable):
         else:
             raise ValueError("Input to InfoCollectorRunnable must be a dictionary with a 'username' key, or a string representing the username.")
 
-        return build_github_profile_data(username, self.token)
+        try:
+            return build_github_profile_data(username, self.token)
+        except requests.exceptions.HTTPError as e:
+            if getattr(e.response, 'status_code', None) in [502, 504]:
+                print("\n" + "="*40)
+                print(f" ⚠️  SORRY! The profile '{username}' is too massive.")
+                print(" GitHub's servers timed out while trying to calculate their huge statistics.")
+                print(" Please try a different profile.")
+                print("="*40 + "\n")
+                sys.exit(1)
+            else:
+                raise e
 
 if __name__ == "__main__":
     import sys
