@@ -1,2 +1,4 @@
 .venv
 goals.txt
+json_folder
+.env
