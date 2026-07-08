@@ -377,12 +377,44 @@ def build_github_profile_data(username, token):
     
     return final_data
 
-def collect_info(username, token):
-    if not token:
-        raise ValueError("GitHub Token must be provided.")
-        
-    data = build_github_profile_data(username, token)
-    return data
+class Runnable:
+    """Base class for custom runnables."""
+    def invoke(self, input_data):
+        raise NotImplementedError
+
+    def __or__(self, other):
+        return RunnableSequence(self, other)
+
+class RunnableSequence(Runnable):
+    """Represents a sequence of runnables piped together."""
+    def __init__(self, first, second):
+        self.first = first
+        self.second = second
+
+    def invoke(self, input_data):
+        return self.second.invoke(self.first.invoke(input_data))
+
+class InfoCollectorRunnable(Runnable):
+    """
+    A runnable that takes a GitHub username, collects profile and repo data, 
+    and outputs the parsed data dictionary.
+    """
+    def __init__(self, token=None):
+        self.token = token or os.environ.get("GITHUB_TOKEN")
+
+    def invoke(self, input_data):
+        if not self.token:
+            raise ValueError("GitHub Token must be provided either on init or via GITHUB_TOKEN env variable.")
+            
+        # Extract username from input_data
+        if isinstance(input_data, dict) and "username" in input_data:
+            username = input_data["username"]
+        elif isinstance(input_data, str):
+            username = input_data
+        else:
+            raise ValueError("Input to InfoCollectorRunnable must be a dictionary with a 'username' key, or a string representing the username.")
+
+        return build_github_profile_data(username, self.token)
 
 if __name__ == "__main__":
     import sys
@@ -394,24 +426,37 @@ if __name__ == "__main__":
         print("Usage: python info_collector.py <github_username>")
         sys.exit(1)
         
-    username = sys.argv[1]
-    token = os.environ.get("GITHUB_TOKEN")
+    username_input = sys.argv[1]
     
-    if not token:
+    # Check if token is available
+    if not os.environ.get("GITHUB_TOKEN"):
         print("Please set GITHUB_TOKEN environment variable.")
         sys.exit(1)
         
     try:
-        data = collect_info(username, token)
+        # Example of how it functions as a Runnable
+        collector = InfoCollectorRunnable()
         
-        output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "json_folder")
-        os.makedirs(output_dir, exist_ok=True)
+        # A mock next step in the chain
+        class PrintSummaryRunnable(Runnable):
+            def invoke(self, input_data):
+                meta = input_data.get('meta', {})
+                profile = input_data.get('profile', {})
+                print(f"--- Output from Chained Runnable ---")
+                print(f"Successfully processed data for {profile.get('display_name')} ({meta.get('username')})")
+                print(f"Total public repos processed: {len(input_data.get('repositories', []))}")
+                return input_data
         
-        output_file = os.path.join(output_dir, f"{username}_data.json")
-        with open(output_file, 'w', encoding='utf-8') as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-            
-        print(f"Data successfully saved to {output_file}")
+        # Chain the runnables using the pipe operator
+        chain = collector | PrintSummaryRunnable()
+        
+        print(f"Invoking chain for user: {username_input}...")
+        
+        # Invoke the chain
+        result = chain.invoke({"username": username_input})
+        
+        # Notice we are no longer dumping to a JSON file here.
+        # The result is ready to be consumed by the next component.
         
     except Exception as e:
         print(f"Error: {e}")
