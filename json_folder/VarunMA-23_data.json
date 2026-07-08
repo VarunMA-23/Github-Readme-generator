@@ -2,7 +2,7 @@
   "$schema": "github-readme-builder-internal-schema-v1-rest-only",
   "meta": {
     "username": "VarunMA-23",
-    "generated_at": "2026-07-08T13:25:49Z",
+    "generated_at": "2026-07-08T13:35:57Z",
     "data_source": [
       "graphql",
       "rest_api"
@@ -22,7 +22,7 @@
     "hireable": false,
     "followers_count": 0,
     "following_count": 2,
-    "public_repos_count": 18,
+    "public_repos_count": 19,
     "public_gists_count": 0,
     "account_created_at": "2025-12-05T13:46:38Z",
     "years_on_github": 0.6
@@ -34,36 +34,73 @@
     "linkedin": null,
     "portfolio": null,
     "other_links_from_profile_readme": [
-      "https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white",
-      "https://img.shields.io/badge/View_Repository-0f0c29?style=for-the-badge&logo=github&logoColor=white",
-      "https://img.shields.io/badge/View_Repository-1a1a2e?style=for-the-badge&logo=github&logoColor=white",
-      "https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white",
-      "https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black",
-      "https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white",
-      "https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white",
-      "https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white",
-      "https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white",
-      "https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white",
       "https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white",
-      "https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white",
+      "https://img.shields.io/badge/View_Repository-16213e?style=for-the-badge&logo=github&logoColor=white",
       "https://img.shields.io/badge/HuggingFace_Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black",
-      "https://raw.githubusercontent.com/VarunMA-23/VarunMA-23/output/github-contribution-grid-snake-dark.svg",
-      "https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white",
+      "https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white",
+      "https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white",
+      "https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white",
+      "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black",
+      "https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white",
+      "https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white",
+      "https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black",
+      "https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white",
       "https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white",
       "https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white",
-      "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black",
-      "https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white",
-      "https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white",
-      "https://img.shields.io/badge/View_Repository-16213e?style=for-the-badge&logo=github&logoColor=white",
+      "https://img.shields.io/badge/View_Repository-1a1a2e?style=for-the-badge&logo=github&logoColor=white",
       "https://img.shields.io/badge/View_Repository-0d1b2a?style=for-the-badge&logo=github&logoColor=white",
-      "https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white",
-      "https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white",
-      "https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white",
+      "https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white",
+      "https://img.shields.io/badge/View_Repository-0f0c29?style=for-the-badge&logo=github&logoColor=white",
+      "https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white",
+      "https://raw.githubusercontent.com/VarunMA-23/VarunMA-23/output/github-contribution-grid-snake-dark.svg",
       "https://img.shields.io/badge/Celery-37814A?style=flat-square&logo=celery&logoColor=white",
-      "https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white"
+      "https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white",
+      "https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white",
+      "https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white",
+      "https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white",
+      "https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white",
+      "https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white",
+      "https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white"
     ]
   },
   "repositories": [
+    {
+      "id": "R_kgDOTRtZCg",
+      "name": "Github-Readme-generator",
+      "full_name": "VarunMA-23/Github-Readme-generator",
+      "description": "Readme for GitHub profile and repos Making work easy and Fast",
+      "url": "https://github.com/VarunMA-23/Github-Readme-generator",
+      "homepage": null,
+      "primary_language": "Python",
+      "languages": {
+        "Python": 100.0
+      },
+      "topics": [],
+      "license": null,
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0,
+      "open_issues": 0,
+      "size_kb": 0,
+      "is_fork": false,
+      "is_archived": false,
+      "default_branch": "main",
+      "created_at": "2026-07-08T13:29:22Z",
+      "updated_at": "2026-07-08T13:34:40Z",
+      "pushed_at": "2026-07-08T13:33:48Z",
+      "readme_raw": null,
+      "contributors": [],
+      "contributors_count": 0,
+      "issues": {
+        "open": 0,
+        "closed": 0
+      },
+      "pull_requests": {
+        "open": 0,
+        "closed": 0
+      },
+      "commit_activity_last_52_weeks": []
+    },
     {
       "id": "R_kgDOSx_fGw",
       "name": "VarunMA-23",
@@ -2484,14 +2521,14 @@
     }
   ],
   "languages_aggregate": {
-    "Python": 28.1,
-    "HTML": 17.5,
-    "TypeScript": 17.6,
-    "JavaScript": 29.0,
+    "Python": 28.5,
+    "HTML": 17.4,
+    "JavaScript": 28.8,
     "CSS": 7.7,
-    "Dockerfile": 0.0,
+    "TypeScript": 17.5,
     "Shell": 0.1,
     "Mako": 0.0,
+    "Dockerfile": 0.0,
     "C++": 0.0
   }
 }
